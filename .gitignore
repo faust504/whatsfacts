@@ -15,4 +15,6 @@ dist/
 
 # Data files (Safety)
 *.json
+!manifest.json
 *.zip
+*.txt

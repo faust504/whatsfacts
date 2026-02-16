@@ -1,4 +1,4 @@
-const CACHE_NAME = 'spotifacts-v1';
+const CACHE_NAME = 'whatsfacts-v1';
 const ASSETS = [
     './',
     './index.html',

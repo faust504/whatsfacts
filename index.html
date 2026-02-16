@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#1DB954">
+    <meta name="theme-color" content="#25D366">
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
@@ -13,27 +13,27 @@
             });
         }
     </script>
-    <title>Spotifacts</title>
+    <title>WhatsFacts</title>
     <meta name="description"
-        content="Generate a Nutrition Facts label from your Spotify data. 100% private, client-side Spotify history visualizer.">
+        content="Generate a Nutrition Facts label from your WhatsApp chat export. 100% private, client-side visualizer.">
     <meta name="keywords"
-        content="Spotify stats, Spotify nutrition facts, Spotify wrapped alternative, Spotify data visualizer, Spotify listening history">
+        content="WhatsApp stats, WhatsApp nutrition facts, chat visualizer, data visualization, chat analysis">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://faust504.github.io/spotifacts/">
-    <meta property="og:title" content="Spotify Nutrition Facts">
+    <meta property="og:url" content="https://faust504.github.io/whatsfacts/">
+    <meta property="og:title" content="WhatsFacts">
     <meta property="og:description"
-        content="Turn your Spotify listening history into a Nutrition Facts label. 100% private and secure.">
-    <meta property="og:image" content="https://faust504.github.io/spotifacts/example.png">
+        content="Turn your WhatsApp chat history into a Nutrition Facts label. 100% private and secure.">
+    <meta property="og:image" content="https://faust504.github.io/whatsfacts/example.png">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://faust504.github.io/spotifacts/">
-    <meta property="twitter:title" content="Spotify Nutrition Facts">
+    <meta property="twitter:url" content="https://faust504.github.io/whatsfacts/">
+    <meta property="twitter:title" content="WhatsFacts">
     <meta property="twitter:description"
-        content="Turn your Spotify listening history into a Nutrition Facts label. 100% private and secure.">
-    <meta property="twitter:image" content="https://faust504.github.io/spotifacts/example.png">
+        content="Turn your WhatsApp chat history into a Nutrition Facts label. 100% private and secure.">
+    <meta property="twitter:image" content="https://faust504.github.io/whatsfacts/example.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,16 +50,16 @@
     <!-- LANDING -->
     <section id="landing">
         <div class="hero">
-            <h1>Spotify <span>Nutrition Facts</span></h1>
-            <p>Upload your Spotify data export and get a<br>Nutrition Facts–style breakdown of your listening.</p>
+            <h1>WhatsApp <span>Nutrition Facts</span></h1>
+            <p>Upload your WhatsApp chat export and get a<br>Nutrition Facts–style breakdown of your chat.</p>
         </div>
         <div class="dropzone" id="dropzone">
-            <span class="dropzone-icon">📦</span>
-            <h2>Drop files or a .zip here</h2>
-            <p>Accepts <strong>my_spotify_data.zip</strong> exports or individual <strong>.json</strong>
-                files.<br>StreamingHistory, Identity, Playlists, Marquee,<br>Wrapped, YourLibrary,
-                YourSoundCapsule.<br><em style="color:#555">Everything stays in your browser.</em></p>
-            <input type="file" id="fileInput" multiple accept=".json,.zip" aria-label="Upload Spotify data">
+            <span class="dropzone-icon">💬</span>
+            <h2>Drop .txt file or .zip here</h2>
+            <p>Accepts <strong>WhatsApp Chat with ___.txt</strong> exports from WhatsApp.<br>
+                <em style="color:#555">Everything stays in your browser.</em>
+            </p>
+            <input type="file" id="fileInput" multiple accept=".txt,.zip" aria-label="Upload WhatsApp data">
         </div>
         <div class="file-list" id="fileList"></div>
         <div class="error-msg" id="errorMsg"></div>
@@ -71,66 +71,43 @@
 
         <p class="privacy-note">🔒 <span>100% Private</span> — Your data never leaves your browser.</p>
 
-        <div class="example-header">Fake Example</div>
+        <div class="example-header">Example Result</div>
 
         <div class="example-image-container">
             <img src="example.png" alt="Example Result">
         </div>
 
-        <a href="https://github.com/faust504/spotifacts" class="github-link" target="_blank">View source code on
+        <a href="https://github.com/faust504/whatsfacts" class="github-link" target="_blank">View source code on
             GitHub</a>
     </section>
 
     <!-- TUTORIAL -->
     <section id="tutorial">
         <button class="btn btn-secondary tutorial-back-btn" id="tutorialBackBtn">← Back</button>
-        <h2>How to Get Your Spotify Data</h2>
-        <p>Getting your Spotify data is a multi-step process because Spotify usually has to manually "prepare" the
-            larger files for you. It's not an instant download, but here is exactly how to do it:</p>
+        <h2>How to Get Your WhatsApp Chat</h2>
+        <p>You can export any chat directly from the WhatsApp app on your phone.</p>
 
-        <h3>1. Access the Privacy Page</h3>
-        <p>You cannot do this through the mobile app; you must use a <strong>web browser</strong> (on your phone or PC).
-        </p>
+        <h3>1. Open the Chat</h3>
+        <p>Open the group or individual chat you want to analyze.</p>
+
+        <h3>2. Export Chat</h3>
         <ul>
-            <li>Go to <a href="https://www.spotify.com" target="_blank">spotify.com</a> and log in.</li>
-            <li>Click on your <strong>Profile Picture</strong> or <strong>Username</strong> in the top right.</li>
-            <li>Select <strong>Account</strong>.</li>
-            <li>In the left-hand sidebar menu, look for <strong>Account Privacy</strong> (or sometimes just "Privacy
-                Settings").</li>
+            <li><strong>Android:</strong> Tap the three dots (⋮) &gt; More &gt; Export Chat.</li>
+            <li><strong>iOS:</strong> Tap the contact/group name at the top &gt; Scroll down &gt; Export Chat.</li>
         </ul>
 
-        <h3>2. Choose Your Data Type</h3>
-        <p>Scroll down to the <strong>"Download your data"</strong> section. You’ll usually see two main options:</p>
-        <ul>
-            <li><strong>Account Data:</strong> This is "Step 1" on their page. It includes your playlists, library, and
-                streaming history for the <strong>last year</strong>. It usually takes about <strong>5 days</strong> to
-                receive.</li>
-            <li><strong>Extended Streaming History:</strong> This is "Step 2" or a separate checkbox. This includes
-                every song you have <strong>ever listened to</strong> since you created the account. This takes much
-                longer—often <strong>up to 30 days</strong>.</li>
-        </ul>
+        <h3>3. Without Media</h3>
+        <p>Select <strong>"Without Media"</strong>. This will generate a small <code>.txt</code> file or a zip
+            containing it.</p>
 
-        <h3>3. Request the Data</h3>
-        <ul>
-            <li>Check the boxes for the data you want.</li>
-            <li>Click <strong>Request Data</strong>.</li>
-            <li><strong>Check your email immediately.</strong> Spotify will send a confirmation link. You <strong>must
-                    click this link</strong> to actually start the process; if you don't, they won't prepare the files.
-            </li>
-        </ul>
-
-        <h3>4. Wait and Download</h3>
-        <ul>
-            <li>Once Spotify finishes gathering your data, they will send you a second email with a download link.</li>
-            <li>The data arrives as a <strong>.zip file</strong> containing several <strong>.json files</strong>. You
-                may now use this to create your spotify nutrition facts!</li>
-        </ul>
+        <h3>4. Save and Upload</h3>
+        <p>Save the file to your device and upload it here.</p>
     </section>
 
     <!-- PROCESSING -->
     <section id="processing">
         <div class="spinner"></div>
-        <p>Analyzing your listening data…</p>
+        <p>Analyzing your chat history…</p>
     </section>
 
     <!-- CONFIG PANEL -->
@@ -141,32 +118,47 @@
                 <button class="preset-btn active" data-preset="complete">
                     <span class="preset-icon">📊</span>
                     <span class="preset-name">Complete</span>
-                    <span class="preset-desc">Full summary with everything</span>
+                    <span class="preset-desc">Everything included</span>
                 </button>
-                <button class="preset-btn" data-preset="artists">
-                    <span class="preset-icon">🎤</span>
-                    <span class="preset-name">Top Artists</span>
-                    <span class="preset-desc">Artist rankings only</span>
+                <button class="preset-btn" data-preset="essentials">
+                    <span class="preset-icon">⚡</span>
+                    <span class="preset-name">Essentials</span>
+                    <span class="preset-desc">Quick summary</span>
                 </button>
-                <button class="preset-btn" data-preset="tracks">
-                    <span class="preset-icon">🎵</span>
-                    <span class="preset-name">Top Tracks</span>
-                    <span class="preset-desc">Track rankings only</span>
+                <button class="preset-btn" data-preset="senders">
+                    <span class="preset-icon">👥</span>
+                    <span class="preset-name">Top Senders</span>
+                    <span class="preset-desc">Who talks most?</span>
                 </button>
-                <button class="preset-btn" data-preset="genres">
-                    <span class="preset-icon">🎸</span>
-                    <span class="preset-name">Genre DNA</span>
-                    <span class="preset-desc">Genre breakdown only</span>
+                <button class="preset-btn" data-preset="language">
+                    <span class="preset-icon">🔤</span>
+                    <span class="preset-name">Language</span>
+                    <span class="preset-desc">Words & Emojis</span>
                 </button>
-                <button class="preset-btn" data-preset="habits">
-                    <span class="preset-icon">⏰</span>
-                    <span class="preset-name">Listening Habits</span>
-                    <span class="preset-desc">Hours, stats, streaks</span>
+                <button class="preset-btn" data-preset="vibes">
+                    <span class="preset-icon">💕</span>
+                    <span class="preset-name">Love</span>
+                    <span class="preset-desc">Personality & Love</span>
+                </button>
+                <button class="preset-btn" data-preset="activity">
+                    <span class="preset-icon">📈</span>
+                    <span class="preset-name">Activity</span>
+                    <span class="preset-desc">Time & Trends</span>
+                </button>
+                <button class="preset-btn" data-preset="fun">
+                    <span class="preset-icon">🎲</span>
+                    <span class="preset-name">Fun & Facts</span>
+                    <span class="preset-desc">Trivia & Records</span>
+                </button>
+                <button class="preset-btn" data-preset="geeky">
+                    <span class="preset-icon">🤓</span>
+                    <span class="preset-name">Geeky Stats</span>
+                    <span class="preset-desc">Technical details</span>
                 </button>
                 <button class="preset-btn" data-preset="custom">
                     <span class="preset-icon">🧩</span>
                     <span class="preset-name">Custom</span>
-                    <span class="preset-desc">Pick your own sections</span>
+                    <span class="preset-desc">Pick your own</span>
                 </button>
             </div>
         </div>
@@ -188,6 +180,23 @@
             </div>
         </div>
 
+        <div class="config-card">
+            <h3>Customize <span>Appearance</span></h3>
+            <div class="custom-pfp-row" style="margin-top:10px;display:flex;flex-direction:column;gap:8px;">
+                <label style="font-size:0.9rem;font-weight:600;color:var(--text)">Profile Picture</label>
+                <p style="font-size:0.8rem;color:#666;margin:0 0 4px 0;">Upload an image to replace the default icon.
+                </p>
+                <div style="display:flex;align-items:center;gap:10px;">
+                    <label for="pfpInput" class="btn btn-secondary" style="padding:0.5rem 1rem;font-size:0.8rem;">
+                        📷 Choose Image
+                    </label>
+                    <span id="pfpName" style="font-size:0.8rem;color:var(--text-muted);font-style:italic;">No file
+                        chosen</span>
+                </div>
+                <input type="file" id="pfpInput" accept="image/png, image/jpeg, image/jpg" style="display:none">
+            </div>
+        </div>
+
         <div class="config-actions">
             <button class="btn btn-primary" id="buildBtn">Generate Label</button>
             <button class="btn btn-secondary" id="backBtn">← Back</button>
@@ -199,6 +208,7 @@
         <div class="result-actions">
             <button class="btn btn-primary" id="saveImageBtn">Save as Image</button>
             <button class="btn btn-secondary" id="customizeBtn">Customize</button>
+            <button class="btn btn-secondary" id="refreshBtn" title="Regenerate Result">🔄 Refresh</button>
             <button class="btn btn-secondary" id="resetBtn">← New Upload</button>
         </div>
         <div id="labelCapture">
