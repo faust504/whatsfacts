@@ -32,14 +32,14 @@ function parseRawData(collectedFiles) {
 
     if (!chatText) throw new Error('No chat file found.');
 
-    const lines = chatText.replace(/\r\n/g, '\n').split('\n');
+    // NEW: Split by any OS line ending format
+    const lines = chatText.split(/\r\n|\n|\r/);
     const messages = [];
     let currentMessage = null;
 
-
-        // Matches BOTH Android (DD/MM/YYYY, HH:MM - ) and iOS ([DD/MM/YYYY, HH:MM:SS] )
-    const msgRegex = /^\[?(\d{1,2}\/\d{1,2}\/\d{2,4}),\s(\d{1,2}:\d{2}(?::\d{2})?(?:\s?[aApP][mM])?)\]?\s?(?:-\s)?(.+?):\s(.*)$/;
-    const sysRegex = /^\[?(\d{1,2}\/\d{1,2}\/\d{2,4}),\s(\d{1,2}:\d{2}(?::\d{2})?(?:\s?[aApP][mM])?)\]?\s?(?:-\s)?(.*)$/;
+        // Matches BOTH Android and iOS, plus allows dots/dashes in the date
+    const msgRegex = /^\[?(\d{1,2}[.\/-]\d{1,2}[.\/-]\d{2,4})[,.]?\s+(\d{1,2}:\d{2}(?::\d{2})?(?:\s?[aApP][mM])?)\]?\s*(?:-\s+)?(.*?):\s+(.*)$/;
+    const sysRegex = /^\[?(\d{1,2}[.\/-]\d{1,2}[.\/-]\d{2,4})[,.]?\s+(\d{1,2}:\d{2}(?::\d{2})?(?:\s?[aApP][mM])?)\]?\s*(?:-\s+)?(.*)$/;
     
     for (let line of lines) {
         line = line.trim();
@@ -84,8 +84,11 @@ function parseRawData(collectedFiles) {
 }
 
 function parseDate(dateStr, timeStr) {
-    const [d, m, y] = dateStr.split('/').map(Number);
+    // Standardize all weird date separators to a slash before splitting
+    const cleanDate = dateStr.replace(/[.-]/g, '/');
+    const [d, m, y] = cleanDate.split('/').map(Number);
     const fullYear = y < 100 ? 2000 + y : y;
+
 
     // Handle optional AM/PM
     const isPM = timeStr.toLowerCase().includes('pm');
