@@ -36,13 +36,15 @@ function parseRawData(collectedFiles) {
     const messages = [];
     let currentMessage = null;
 
-    const msgRegex = /^(\d{1,2}\/\d{1,2}\/\d{2,4}),\s(\d{1,2}:\d{2})\s-\s(.+?):\s(.*)$/;
-    const sysRegex = /^(\d{1,2}\/\d{1,2}\/\d{2,4}),\s(\d{1,2}:\d{2})\s-\s(.*)$/;
 
+        // Matches BOTH Android (DD/MM/YYYY, HH:MM - ) and iOS ([DD/MM/YYYY, HH:MM:SS] )
+    const msgRegex = /^\[?(\d{1,2}\/\d{1,2}\/\d{2,4}),\s(\d{1,2}:\d{2}(?::\d{2})?(?:\s?[aApP][mM])?)\]?\s?(?:-\s)?(.+?):\s(.*)$/;
+    const sysRegex = /^\[?(\d{1,2}\/\d{1,2}\/\d{2,4}),\s(\d{1,2}:\d{2}(?::\d{2})?(?:\s?[aApP][mM])?)\]?\s?(?:-\s)?(.*)$/;
+    
     for (let line of lines) {
         line = line.trim();
         if (!line) continue;
-        line = line.replace(/[\u200e\u200f\u202a-\u202e]/g, "");
+        line = line.replace(/[\uFEFF\u200e\u200f\u202a-\u202e]/g, "");
 
         const match = line.match(msgRegex);
         if (match) {
@@ -83,10 +85,24 @@ function parseRawData(collectedFiles) {
 
 function parseDate(dateStr, timeStr) {
     const [d, m, y] = dateStr.split('/').map(Number);
-    const [hr, min] = timeStr.split(':').map(Number);
     const fullYear = y < 100 ? 2000 + y : y;
+
+    // Handle optional AM/PM
+    const isPM = timeStr.toLowerCase().includes('pm');
+    const isAM = timeStr.toLowerCase().includes('am');
+    
+    // Strip everything except numbers and colons, then split
+    const timeParts = timeStr.replace(/[^0-9:]/g, '').split(':').map(Number);
+    let hr = timeParts[0];
+    const min = timeParts[1] || 0; // Ignore seconds (timeParts[2]) if they exist
+
+    // Convert 12-hour clock to 24-hour clock if AM/PM was used
+    if (isPM && hr < 12) hr += 12;
+    if (isAM && hr === 12) hr = 0;
+
     return new Date(fullYear, m - 1, d, hr, min);
 }
+
 
 function filterByRange(messages, range) {
     if (range === 'all' || !messages.length) return messages;
