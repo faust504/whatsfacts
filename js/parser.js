@@ -15,7 +15,7 @@ function readText(f) {
         const x = new FileReader();
         x.onload = () => r(x.result);
         x.onerror = () => j();
-        x.readAsText(f);
+        x.readAsText(f, 'UTF-8');
     });
 }
 
@@ -37,14 +37,15 @@ function parseRawData(collectedFiles) {
     const messages = [];
     let currentMessage = null;
 
-        // Matches BOTH Android and iOS, plus allows dots/dashes in the date
+    // Matches BOTH Android and iOS, plus allows dots/dashes in the date
     const msgRegex = /^\[?(\d{1,2}[.\/-]\d{1,2}[.\/-]\d{2,4})[,.]?\s+(\d{1,2}:\d{2}(?::\d{2})?(?:\s?[aApP][mM])?)\]?\s*(?:-\s+)?(.*?):\s+(.*)$/;
     const sysRegex = /^\[?(\d{1,2}[.\/-]\d{1,2}[.\/-]\d{2,4})[,.]?\s+(\d{1,2}:\d{2}(?::\d{2})?(?:\s?[aApP][mM])?)\]?\s*(?:-\s+)?(.*)$/;
-    
+
     for (let line of lines) {
         line = line.trim();
         if (!line) continue;
-        line = line.replace(/[\uFEFF\u200e\u200f\u202a-\u202e]/g, "");
+        line = line.replace(/[\uFEFF\u200B\u200C\u200D\u200E\u200F\u00A0\u2060\u2061\u2062\u2063\u2064\u2066\u2067\u2068\u2069\u202A-\u202E\uFFF9\uFFFA\uFFFB]/g, "");
+        line = line.replace(/[\u2013\u2014]/g, '-');
 
         const match = line.match(msgRegex);
         if (match) {
@@ -93,7 +94,7 @@ function parseDate(dateStr, timeStr) {
     // Handle optional AM/PM
     const isPM = timeStr.toLowerCase().includes('pm');
     const isAM = timeStr.toLowerCase().includes('am');
-    
+
     // Strip everything except numbers and colons, then split
     const timeParts = timeStr.replace(/[^0-9:]/g, '').split(':').map(Number);
     let hr = timeParts[0];
